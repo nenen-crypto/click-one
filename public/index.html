@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TaskFlow — Team Workspace</title>
+  <title>WorkFlow — Free All-in-One Workspace for IT & Teams</title>
   <link rel="stylesheet" href="/style.css" />
   <style>
-    /* Landing Page + Integrated Auth Screen Overrides */
-    #authScreen.landing-wrapper {
+    /* Landing Page Container (replaces default authScreen overlay until logged in) */
+    #authScreen.wf-landing {
       position: fixed;
       inset: 0;
       z-index: 9999;
@@ -19,278 +19,340 @@
     #authScreen.hidden {
       display: none !important;
     }
-    .lp-nav {
+
+    /* Top Navigation with Upper-Right Login & Sign Up */
+    .wf-nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 8%;
+      padding: 16px 7%;
       background: #ffffff;
       border-bottom: 1px solid #e2e8f0;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
-    .lp-brand {
+    .wf-brand {
       display: flex;
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 20px;
+      font-size: 22px;
       color: #0f172a;
       text-decoration: none;
     }
-    .lp-nav-links {
+    .wf-nav-right {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
     }
-    .lp-nav-links a {
+    .wf-nav-link {
       color: #475569;
       text-decoration: none;
       font-size: 14px;
       font-weight: 500;
+      margin-right: 8px;
     }
-    .lp-hero {
-      max-width: 1140px;
+    .wf-btn-login {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .wf-btn-login:hover {
+      background: #f1f5f9;
+    }
+    .wf-btn-signup {
+      background: #6366f1;
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .wf-btn-signup:hover {
+      background: #4f46e5;
+    }
+
+    /* Hero Section */
+    .wf-hero {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 56px 8%;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
-      align-items: center;
+      padding: 72px 7% 56px;
+      text-align: center;
     }
-    @media (max-width: 860px) {
-      .lp-hero { grid-template-columns: 1fr; padding: 36px 6%; }
-    }
-    .lp-badge {
+    .wf-pill {
       display: inline-block;
       background: #eef2ff;
       color: #4f46e5;
-      padding: 6px 14px;
+      padding: 6px 16px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
-    .lp-hero h1 {
-      font-size: 42px;
-      line-height: 1.15;
+    .wf-hero h1 {
+      font-size: 52px;
+      line-height: 1.12;
       font-weight: 800;
       color: #0f172a;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       letter-spacing: -0.02em;
     }
-    .lp-hero h1 span {
+    .wf-hero h1 span {
       color: #6366f1;
     }
-    .lp-hero p.lp-sub {
-      font-size: 17px;
+    .wf-hero p.wf-desc {
+      font-size: 18px;
       color: #475569;
-      line-height: 1.6;
-      margin-bottom: 24px;
+      max-width: 720px;
+      margin: 0 auto 32px;
+      line-height: 1.65;
     }
-    .lp-highlights {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      gap: 10px;
-      color: #334155;
-      font-size: 15px;
+    .wf-hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
     }
-    .lp-auth-box {
+
+    /* Live Preview Bar */
+    .wf-preview-strip {
       background: #ffffff;
-      padding: 32px;
-      border-radius: 16px;
       border: 1px solid #e2e8f0;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-      width: 100%;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      text-align: left;
     }
-    .lp-features {
-      max-width: 1140px;
+    .wf-col-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .wf-col-head {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .wf-mini-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+    .wf-mini-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #6366f1;
+      background: #eef2ff;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* Features Grid */
+    .wf-features {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 40px 8% 70px;
+      padding: 40px 7% 72px;
     }
-    .lp-features-header {
+    .wf-sec-head {
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 40px;
     }
-    .lp-features-header h2 {
-      font-size: 28px;
+    .wf-sec-head h2 {
+      font-size: 30px;
       color: #0f172a;
       margin-bottom: 8px;
     }
-    .lp-features-header p {
+    .wf-sec-head p {
       color: #64748b;
       font-size: 15px;
     }
-    .lp-grid {
+    .wf-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 20px;
     }
-    .lp-card {
+    .wf-card {
       background: #ffffff;
-      padding: 24px;
-      border-radius: 12px;
+      padding: 26px;
+      border-radius: 14px;
       border: 1px solid #e2e8f0;
+      transition: transform 0.2s;
     }
-    .lp-card h3 {
-      font-size: 17px;
+    .wf-card:hover {
+      transform: translateY(-2px);
+    }
+    .wf-card-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .wf-card h3 {
+      font-size: 18px;
       color: #0f172a;
-      margin: 10px 0 6px;
+      margin-bottom: 8px;
     }
-    .lp-card p {
+    .wf-card p {
       font-size: 14px;
       color: #64748b;
-      line-height: 1.5;
+      line-height: 1.55;
     }
-    .lp-footer {
-      text-align: center;
-      padding: 24px;
-      border-top: 1px solid #e2e8f0;
-      color: #64748b;
-      font-size: 13px;
+
+    /* Popup Login / Sign Up Modal */
+    .wf-auth-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .wf-auth-overlay.hidden {
+      display: none !important;
+    }
+    .wf-auth-modal {
       background: #ffffff;
+      width: 100%;
+      max-width: 400px;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+    .wf-close-modal {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #f1f5f9;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      color: #475569;
+      cursor: pointer;
+    }
+    .wf-footer {
+      text-align: center;
+      padding: 28px;
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #64748b;
+      font-size: 14px;
     }
   </style>
 </head>
 <body>
 
-  <!-- Landing Page + Integrated Login / Register Screen -->
-  <div id="authScreen" class="auth-screen landing-wrapper">
-    <nav class="lp-nav">
-      <a href="#" class="lp-brand">
-        <div class="brand-icon" style="color:#fff;">T</div>
-        <span>TaskFlow</span>
+  <!-- Landing Page + Upper-Right Login & Sign Up -->
+  <div id="authScreen" class="auth-screen wf-landing">
+    <nav class="wf-nav">
+      <a href="#" class="wf-brand">
+        <div class="brand-icon" style="color:#fff;">W</div>
+        <span>WorkFlow</span>
       </a>
-      <div class="lp-nav-links">
-        <a href="#lp-features">Features</a>
-        <a href="#authForm" onclick="setAuthMode('login')">Log In</a>
-        <button type="button" class="btn-primary" style="padding:8px 16px;" onclick="setAuthMode('register'); document.getElementById('authName').focus();">Sign Up Free</button>
+      <div class="wf-nav-right">
+        <a href="#features" class="wf-nav-link">Features</a>
+        <button type="button" class="wf-btn-login" onclick="openAuthPopup('login')">Log In</button>
+        <button type="button" class="wf-btn-signup" onclick="openAuthPopup('register')">Sign Up</button>
       </div>
     </nav>
 
-    <section class="lp-hero">
-      <div>
-        <div class="lp-badge">✨ Lists • Kanban Boards • Dashboards • Workdocs</div>
-        <h1>Manage projects & team tasks in <span>one workspace</span>.</h1>
-        <p class="lp-sub">Plan sprints, track IT & Operations tickets, collaborate on live Workdocs, and monitor team workload—all connected in real time.</p>
-        <ul class="lp-highlights">
-          <li>✅ <strong>Instant View Switching:</strong> List, Kanban Board, Analytics & Docs</li>
-          <li>✅ <strong>Team Assignment:</strong> Track task owners, priorities, and due dates</li>
-          <li>✅ <strong>Organized Spaces:</strong> Development, IT & Operations, and Personal</li>
-        </ul>
+    <section class="wf-hero">
+      <div class="wf-pill">🚀 100% Free Workspace for IT, Developers & Teams</div>
+      <h1>Organize your <span>WorkFlow</span> in one place.</h1>
+      <p class="wf-desc">
+        This is a free site where you can put all your works as IT, Development, Operations, and daily tasks. Track support tickets, manage projects on Kanban boards, write technical Workdocs, and monitor your team's progress effortlessly.
+      </p>
+      <div class="wf-hero-actions">
+        <button type="button" class="wf-btn-signup" style="padding:14px 28px;font-size:16px;" onclick="openAuthPopup('register')">Create Free Account →</button>
+        <button type="button" class="wf-btn-login" style="padding:14px 28px;font-size:16px;" onclick="openAuthPopup('login')">Log In to Workspace</button>
       </div>
 
-      <!-- Working Auth Card connected to app.js -->
-      <div class="lp-auth-box">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
-          <div class="brand-icon" style="color:#fff;">T</div>
-          <h2 style="font-size:20px;color:#0f172a;margin:0;">Access TaskFlow</h2>
-        </div>
-        <div class="auth-tabs">
-          <button type="button" id="tabLogin" class="auth-tab active" onclick="setAuthMode('login')">Log In</button>
-          <button type="button" id="tabRegister" class="auth-tab" onclick="setAuthMode('register')">Sign Up</button>
-        </div>
-        <p id="authError" class="auth-error hidden"></p>
-        <form id="authForm">
-          <div id="nameGroup" class="form-group hidden">
-            <label>Full Name</label>
-            <input type="text" id="authName" placeholder="e.g., Chester Revillas" />
+      <!-- Visual Workflow Preview -->
+      <div class="wf-preview-strip">
+        <div class="wf-col-box">
+          <div class="wf-col-head">⚪ TO DO</div>
+          <div class="wf-mini-card">
+            Setup Server Monitoring
+            <div><span class="wf-mini-tag">⚙️ IT & Operations</span></div>
           </div>
-          <div class="form-group">
-            <label>Email</label>
-            <input type="email" id="authEmail" required placeholder="you@team.com" />
+          <div class="wf-mini-card">
+            Deploy REST API Endpoints
+            <div><span class="wf-mini-tag">💻 Development</span></div>
           </div>
-          <div class="form-group">
-            <label>Password</label>
-            <input type="password" id="authPassword" required placeholder="••••••••" />
+        </div>
+        <div class="wf-col-box">
+          <div class="wf-col-head">🟡 IN PROGRESS</div>
+          <div class="wf-mini-card">
+            Network Security Patch
+            <div><span class="wf-mini-tag">🔴 Urgent Priority</span></div>
           </div>
-          <button type="submit" id="authSubmitBtn" class="btn-primary" style="width:100%;padding:11px;font-size:15px;">Log In</button>
-        </form>
-      </div>
-    </section>
-
-    <section id="lp-features" class="lp-features">
-      <div class="lp-features-header">
-        <h2>Everything your team needs to ship faster</h2>
-        <p>Designed for developers, IT operations, and daily task tracking.</p>
-      </div>
-      <div class="lp-grid">
-        <div class="lp-card">
-          <div style="font-size:26px;">☰</div>
-          <h3>List & Kanban Views</h3>
-          <p>Switch effortlessly between structured task lists and drag-and-drop Kanban columns.</p>
+          <div class="wf-mini-card">
+            Sprint Documentation
+            <div><span class="wf-mini-tag">📄 Workdocs</span></div>
+          </div>
         </div>
-        <div class="lp-card">
-          <div style="font-size:26px;">📊</div>
-          <h3>Live Dashboards</h3>
-          <p>Track task completion rates and workload distribution across team members.</p>
-        </div>
-        <div class="lp-card">
-          <div style="font-size:26px;">📄</div>
-          <h3>Connected Workdocs</h3>
-          <p>Write sprint specs and meeting notes, and embed live task summaries into documents.</p>
-        </div>
-        <div class="lp-card">
-          <div style="font-size:26px;">🗂️</div>
-          <h3>Dedicated Spaces</h3>
-          <p>Separate Development, IT & Operations, and Personal tasks with one-click filtering.</p>
+        <div class="wf-col-box">
+          <div class="wf-col-head">🟢 COMPLETE</div>
+          <div class="wf-mini-card">
+            Database Backup Migration
+            <div><span class="wf-mini-tag">📊 Tracked on Dashboard</span></div>
+          </div>
+          <div class="wf-mini-card">
+            Onboarding Checklist
+            <div><span class="wf-mini-tag">📌 Personal</span></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <footer class="lp-footer">
-      © 2026 TaskFlow Workspace • Built by Chester Revillas
-    </footer>
-  </div>
-
-  <!-- Main App -->
-  <aside>
-    <div>
-      <div class="brand">
-        <div class="brand-icon">T</div>
-        <span>TaskFlow</span>
+    <section id="features" class="wf-features">
+      <div class="wf-sec-head">
+        <h2>Everything you need to manage your work</h2>
+        <p>Built to keep IT teams, developers, and individuals organized without paying for expensive subscriptions.</p>
       </div>
-      <div class="sidebar-section">
-        <div class="sidebar-title">Spaces</div>
-        <ul class="space-list">
-          <li><button type="button" class="space-btn active" onclick="filterSpace('All', this)"><span>All Tasks</span><span id="count-All" class="badge-count">0</span></button></li>
-          <li><button type="button" class="space-btn" onclick="filterSpace('Development', this)"><span>💻 Development</span><span id="count-Development" class="badge-count">0</span></button></li>
-          <li><button type="button" class="space-btn" onclick="filterSpace('Operations', this)"><span>⚙️ IT & Operations</span><span id="count-Operations" class="badge-count">0</span></button></li>
-          <li><button type="button" class="space-btn" onclick="filterSpace('Personal', this)"><span>📌 Personal</span><span id="count-Personal" class="badge-count">0</span></button></li>
-        </ul>
-      </div>
-    </div>
-    <div class="sidebar-footer">
-      <div class="user-box">
-        <span id="currentUserName">👤 Guest</span>
-        <button type="button" id="logoutBtn" class="btn-logout">Log Out</button>
-      </div>
-      <div>Connected to SQLite (tasks.db)</div>
-    </div>
-  </aside>
-
-  <main>
-    <header>
-      <div>
-        <h1 id="currentSpaceTitle">All Tasks</h1>
-        <p>Collaborate with your team via List, Board, Dashboard, or Workdocs</p>
-      </div>
-      <div class="header-actions">
-        <div class="view-switcher">
-          <button type="button" id="btn-list" class="view-btn active" onclick="switchView('list')">☰ List</button>
-          <button type="button" id="btn-board" class="view-btn" onclick="switchView('board')">☷ Board</button>
-          <button type="button" id="btn-dashboard" class="view-btn" onclick="switchView('dashboard')">📊 Dashboard</button>
-          <button type="button" id="btn-docs" class="view-btn" onclick="switchView('docs')">📄 Workdocs</button>
+      <div class="wf-grid">
+        <div class="wf-card">
+          <div class="wf-card-icon">⚙️</div>
+          <h3>Built for IT & Operations</h3>
+          <p>Log troubleshooting tickets, server maintenance, and system tasks with clear priority levels (Urgent, High, Normal, Low) and due dates.</p>
         </div>
-        <button type="button" id="addTaskBtn" class="btn-primary">+ Add Task</button>
-      </div>
-    </header>
-
-    <div class="workspace">
-      <div id="listView"></div>
-      <div id="boardView" class="board-grid hidden"></div>
-
-      <section id="dashboardView" class="hidden">
+        <div class="wf-card">
+          <div class="wf-card-icon">☷</div>
+          <h3>List & Drag-and-Drop Board</h3>
+          <p>Switch instantly between a structured task list and an interactive Kanban board to move work from TO DO to COMPLETE.</p>
+        </div>
+        <div class="wf-card">
+          <div class="wf-card-icon">📄</div>
+          <h3>Technical Workdocs</h3>
+          <p>Write SOPs, sprint specs, and meeting notes right inside your workspace—and embed live task summaries with one click.</p>
+        </div>
+        <div class="wf-card">
