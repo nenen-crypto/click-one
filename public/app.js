@@ -109,10 +109,18 @@ document.getElementById('taskForm').addEventListener('submit', async (ev) => {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
   });
+  if (res.status === 401) {
+    alert('Session expired. Please log in again.');
+    document.getElementById('taskModal').classList.add('hidden');
+    document.getElementById('authScreen').classList.remove('hidden');
+    return;
+  }
   if (res.ok) {
     document.getElementById('taskModal').classList.add('hidden');
     document.getElementById('taskForm').reset();
     await loadTasks();
+  } else {
+    alert('Failed to save task.');
   }
 });
 
